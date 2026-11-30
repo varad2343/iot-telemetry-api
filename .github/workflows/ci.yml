@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: pip install -r requirements.txt
+      - name: Run all tests (real HTTP on 127.0.0.1)
+        run: python -m pytest
+      - name: Confirm injected bugs are caught
+        run: python tools/mutation_check.py
